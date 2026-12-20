@@ -1,7 +1,8 @@
 :root{
   /* 原版網站配色（b12ed01） */
   --cream:#FAF8F3; --cream-2:#F3EFE6;
-  --paper:#F8F4EA; /* 登機箱插畫紙色，讓插畫無縫融入 */
+  --paper:#F8F4EA;
+  --oat:#EDE6D6; /* 左側暖沙米／淺燕麥色塊 */ /* 登機箱插畫紙色，讓插畫無縫融入 */
   --teal-text:#00897B; --coral:#E07A5F; --coral-text:#D96B4F;
   --mint:#E1F6F2; --mint-2:#F1FAF8;
   --teal:#00BFA5; --teal-deep:#00897B; --teal-dark:#0E7C70;
@@ -50,9 +51,9 @@ p{margin:0}
 /* Hero */
 .hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);max-height:860px}
 .hero{background:var(--paper)}
-.hero-left{background:var(--paper);display:flex;align-items:center}
+.hero-left{background:var(--oat);display:flex;align-items:center}
 .hero-left-inner{width:100%;max-width:640px;margin-left:auto;padding:80px clamp(32px,6vw,96px) 80px clamp(32px,5vw,80px)}
-.hero-tag{display:inline-flex;align-items:center;gap:10px;color:var(--coral-text);font-size:.9rem;letter-spacing:.1em;margin-bottom:32px;font-weight:500}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;color:#B8503A;font-size:.9rem;letter-spacing:.1em;margin-bottom:32px;font-weight:500}
 .hero-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--coral);flex:none}
 .hero h1{font-size:clamp(2.5rem,4.4vw,4.1rem);line-height:1.28;letter-spacing:.06em;font-weight:500}
 .hero-num{font-family:var(--mono);font-weight:500;letter-spacing:-.01em;color:var(--teal-text)}
@@ -71,8 +72,8 @@ p{margin:0}
 /* Sections */
 .section{padding:112px 0;border-top:1px solid var(--rule)}
 .hero + .section{border-top:0}
-.section-mist{background:var(--cream-2)}
-.section-sage{background:var(--cream-2)}
+.section-mist{background:var(--oat)}
+.section-sage{background:var(--oat)}
 .two-col{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px}
 .sec-no{font-size:.85rem;color:var(--coral-text);margin-bottom:14px}
 .col-head h2,.sec-bar h2{font-size:clamp(1.8rem,2.8vw,2.4rem)}
