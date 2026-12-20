@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFB347">
+  <meta name="description" content="青埔小小故事製造機｜住在青埔的100種專業：讓小朋友說出自己的青埔故事，收錄家長同意簽名、主角草圖、1 分鐘錄音與逐字稿。">
+  <title>青埔小小故事製造機｜住在青埔的100種專業</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFB347'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">📖</div>
+      <div>
+        <h1>青埔小小故事製造機</h1>
+        <p class="brand-sub">住在青埔的100種專業 <span class="yt">YouTube @CingpuStory</span></p>
+      </div>
+    </div>
+    <nav class="header-actions" aria-label="工具">
+      <button type="button" class="btn btn-ghost" id="btn-open-library">📚 本機收錄清單 <span class="badge" id="library-count">0</span></button>
+      <button type="button" class="btn btn-ghost btn-icon" id="btn-open-settings" title="雲端設定" aria-label="雲端設定">⚙</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- 步驟列 -->
+    <ol class="stepper" id="stepper" aria-label="收錄步驟">
+      <li class="stepper-item is-active" data-step="1"><span class="stepper-num">1</span><span class="stepper-label">資料與同意書</span></li>
+      <li class="stepper-item" data-step="2"><span class="stepper-num">2</span><span class="stepper-label">畫故事主角</span></li>
+      <li class="stepper-item" data-step="3"><span class="stepper-num">3</span><span class="stepper-label">說故事錄音</span></li>
+      <li class="stepper-item" data-step="4"><span class="stepper-num">4</span><span class="stepper-label">完成與存檔</span></li>
+    </ol>
+
+    <!-- ===================== 步驟 1 ===================== -->
+    <section class="card step-panel" id="step-1" aria-labelledby="step1-title">
+      <h2 id="step1-title"><span class="step-emoji">✏️</span> 第一步：基本資料與家長同意書</h2>
+
+      <form id="info-form" novalidate autocomplete="off">
+        <div class="grid-2">
+          <div class="field">
+            <label for="nickname">小朋友暱稱 <span class="req">必填</span></label>
+            <input type="text" id="nickname" name="nickname" maxlength="20" placeholder="例如：小恐龍、布丁、樂樂" required>
+            <p class="hint">公開影片顯示用，請勿填寫真實全名</p>
+          </div>
+          <div class="field">
+            <label for="age-group">年齡區間</label>
+            <select id="age-group" name="ageGroup">
+              <option value="">請選擇</option>
+              <option value="3-5歲">3-5歲</option>
+              <option value="6-8歲">6-8歲</option>
+              <option value="9-12歲">9-12歲</option>
+              <option value="13歲以上">13歲以上</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="story-title">故事題目 <span class="opt">選填</span></label>
+          <input type="text" id="story-title" name="storyTitle" maxlength="60" placeholder="想說什麼故事呢？也可以點下面的靈感">
+          <div class="chips" id="title-chips" aria-label="故事題目靈感">
+            <button type="button" class="chip" data-title="我最喜歡的青埔秘密基地">🌳 我最喜歡的青埔秘密基地</button>
+            <button type="button" class="chip" data-title="公園裡的神奇冒險">🛝 公園裡的神奇冒險</button>
+            <button type="button" class="chip" data-title="如果我是青埔的市長">🎩 如果我是青埔的市長</button>
+            <button type="button" class="chip" data-title="青埔裡會飛的公車">🚌 青埔裡會飛的公車</button>
+            <button type="button" class="chip" data-title="我的鄰居是一隻貓">🐱 我的鄰居是一隻貓</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="parent-name">家長稱呼 <span class="req">必填</span></label>
+            <input type="text" id="parent-name" name="parentName" maxlength="30" placeholder="例如：樂樂媽媽、王先生" required>
+          </div>
+          <div class="field">
+            <label for="contact">聯絡方式 <span class="opt">選填</span></label>
+            <input type="text" id="contact" name="contact" maxlength="60" placeholder="電話、Email 或 LINE ID">
+            <p class="hint">僅供影片上架通知使用，不會公開</p>
+          </div>
+        </div>
+
+        <div class="consent-box" id="consent-box">
+          <h3>📜 家長拍攝／錄音與公開授權同意書</h3>
+          <div class="consent-text" id="consent-text">
+            <p>本人為參與「青埔小小故事製造機」活動小朋友之法定代理人，已了解並同意以下事項：</p>
+            <ol>
+              <li>同意活動工作人員為小朋友拍攝、錄音，並蒐集其口述故事內容與手繪草圖，作為製作影音內容之素材。</li>
+              <li>同意將素材改編製作成動畫或影音內容，公開發布於「住在青埔的100種專業」YouTube 頻道（@CingpuStory）之「青埔小小故事製造機」播放清單。</li>
+              <li>公開內容中，小朋友僅以暱稱呈現，不公開真實全名、聯絡方式或其他可直接辨識身分之個人資料。</li>
+              <li>本人所填寫之聯絡方式僅供影片上架通知使用，不對外公開。</li>
+              <li>本人可隨時聯繫活動單位，要求停止使用或下架相關內容。</li>
+            </ol>
+            <p class="consent-version">同意書版本：<span id="consent-version-label">v1.0</span></p>
+          </div>
+          <label class="check-row" for="consent-check">
+            <input type="checkbox" id="consent-check">
+            <span>我已閱讀並同意上述授權條款，確認本人為法定代理人</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="signature-canvas">家長簽名 <span class="req">必填</span></label>
+            <button type="button" class="btn btn-small btn-outline" id="btn-clear-signature">↺ 重簽／清除</button>
+          </div>
+          <div class="canvas-wrap signature-wrap" id="signature-wrap">
+            <canvas id="signature-canvas" class="signature-canvas" aria-label="家長簽名區，請用手指或觸控筆簽名"></canvas>
+            <div class="canvas-placeholder" id="signature-placeholder">請家長在這裡簽名 ✍️</div>
+            <div class="signature-line" aria-hidden="true"></div>
+          </div>
+          <p class="hint">可用手指、觸控筆或滑鼠簽名</p>
+        </div>
+
+        <p class="error-msg" id="step1-error" role="alert" hidden></p>
+
+        <div class="actions actions-end">
+          <button type="button" class="btn btn-primary btn-large" id="btn-step1-next">下一步：畫故事主角 →</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================== 步驟 2 ===================== -->
+    <section class="card step-panel" id="step-2" aria-labelledby="step2-title" hidden>
+      <h2 id="step2-title"><span class="step-emoji">🎨</span> 第二步：畫出故事主角 <span class="opt">選配，可跳過</span></h2>
+      <p class="lead">請小朋友畫出故事裡的主角吧！畫好的圖可能會成為動畫裡的角色靈感。</p>
+
+      <div class="draw-toolbar" role="toolbar" aria-label="畫圖工具">
+        <div class="swatches" id="swatches" aria-label="顏色"></div>
+        <div class="tool-group" id="brush-sizes" aria-label="筆刷大小">
+          <button type="button" class="tool-btn size-btn" data-size="4" aria-label="細筆"><span class="dot" style="width:6px;height:6px"></span></button>
+          <button type="button" class="tool-btn size-btn is-active" data-size="10" aria-label="中筆"><span class="dot" style="width:12px;height:12px"></span></button>
+          <button type="button" class="tool-btn size-btn" data-size="22" aria-label="粗筆"><span class="dot" style="width:22px;height:22px"></span></button>
+        </div>
+        <div class="tool-group">
+          <button type="button" class="tool-btn" id="btn-eraser" aria-pressed="false">🧽 橡皮擦</button>
+          <button type="button" class="tool-btn" id="btn-undo">↩️ 復原</button>
+          <button type="button" class="tool-btn" id="btn-clear-draw">🗑️ 清除</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap draw-wrap">
+        <canvas id="draw-canvas" class="draw-canvas" aria-label="畫圖區"></canvas>
+      </div>
+
+      <div class="actions actions-between">
+        <button type="button" class="btn btn-outline" data-back="1">← 上一步</button>
+        <div class="actions-right">
+          <button type="button" class="btn btn-ghost" id="btn-skip-draw">跳過這步，直接去錄音</button>
+          <button type="button" class="btn btn-primary btn-large" id="btn-step2-next">畫好了，去錄音 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 步驟 3 ===================== -->
+    <section class="card step-panel" id="step-3" aria-labelledby="step3-title" hidden>
+      <h2 id="step3-title"><span class="step-emoji">🎙️</span> 第三步：1 分鐘說故事</h2>
+      <p class="lead"><span id="record-kid-name">小朋友</span>，準備好了嗎？按下大按鈕，開始說你的故事！最多可以說 60 秒。</p>
+
+      <div class="recorder">
+        <div class="timer-row">
+          <div class="timer" id="timer" aria-live="off">60</div>
+          <div class="timer-unit">秒</div>
+        </div>
+        <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+
+        <canvas id="visualizer" class="visualizer" width="600" height="120" aria-label="聲音大小視覺化"></canvas>
+
+        <button type="button" class="record-btn" id="btn-record" aria-pressed="false">
+          <span class="record-icon" aria-hidden="true">●</span>
+          <span id="record-btn-label">開始錄音</span>
+        </button>
+        <p class="record-status" id="record-status" role="status">尚未錄音</p>
+        <p class="error-msg" id="record-error" role="alert" hidden></p>
+
+        <div class="playback" id="playback" hidden>
+          <audio id="audio-preview" controls preload="metadata"></audio>
+          <button type="button" class="btn btn-outline" id="btn-rerecord">🔁 重新錄音</button>
+        </div>
+      </div>
+
+      <div class="field transcript-field">
+        <div class="label-row">
+          <label for="transcript">📝 即時逐字稿 <span class="opt">可直接修改錯字</span></label>
+          <span class="stt-state" id="stt-state"></span>
+        </div>
+        <p class="notice" id="stt-notice" hidden>此瀏覽器不支援即時轉字，但原始錄音檔會完整保存，事後可直接精轉，建議使用 Chrome 或 Edge 體驗即時逐字稿</p>
+        <textarea id="transcript" rows="7" placeholder="錄音時，小朋友說的話會出現在這裡……也可以在錄音後手動輸入或修改。"></textarea>
+      </div>
+
+      <p class="error-msg" id="step3-error" role="alert" hidden></p>
+
+      <div class="actions actions-between">
+        <button type="button" class="btn btn-outline" data-back="2">← 上一步</button>
+        <button type="button" class="btn btn-primary btn-large" id="btn-step3-next">下一步：完成與存檔 →</button>
+      </div>
+    </section>
+
+    <!-- ===================== 步驟 4 ===================== -->
+    <section class="card step-panel" id="step-4" aria-labelledby="step4-title" hidden>
+      <h2 id="step4-title"><span class="step-emoji">🎉</span> 第四步：完成與存檔</h2>
+
+      <div class="summary" id="summary"></div>
+
+      <div class="save-box">
+        <button type="button" class="btn btn-primary btn-xl" id="btn-save">💾 儲存並下載資料包</button>
+        <p class="hint">會存進這台裝置的本機收錄清單，並下載一個 ZIP 資料包（家長簽名、主角草圖、原始錄音、逐字稿、資料檔）。</p>
+        <div class="result" id="save-result" role="status" hidden></div>
+        <div class="result" id="upload-result" role="status" hidden></div>
+      </div>
+
+      <details class="individual" id="individual-downloads">
+        <summary>個別檔案下載（備用）</summary>
+        <div class="individual-list" id="individual-list"></div>
+      </details>
+
+      <div class="actions actions-between">
+        <button type="button" class="btn btn-outline" data-back="3">← 上一步</button>
+        <button type="button" class="btn btn-success btn-large" id="btn-next-kid">👧🧒 收錄下一位小朋友</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="../">← 回到「住在青埔的100種專業」首頁</a>　·　青埔小小故事製造機｜住在青埔的100種專業　·　所有簽名、錄音與逐字稿只保存在這台裝置上，不會上傳到公開網站。</p>
+  </footer>
+
+  <!-- 本機收錄清單 -->
+  <div class="modal-backdrop" id="library-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="library-title">
+      <div class="modal-head">
+        <h2 id="library-title">📚 本機收錄清單</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="library-modal" aria-label="關閉">✕</button>
+      </div>
+      <p class="hint">清單只存在這台裝置的瀏覽器中。清除瀏覽器資料或換裝置，清單就會消失，請記得把 ZIP 資料包另外保存。</p>
+      <div class="library-list" id="library-list"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" id="btn-download-all">📦 下載全部資料包</button>
+        <button type="button" class="btn btn-danger-outline" id="btn-clear-library">🗑️ 清除本機資料</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 雲端設定 -->
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-head">
+        <h2 id="settings-title">⚙ 雲端設定（選配）</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="settings-modal" aria-label="關閉">✕</button>
+      </div>
+      <div class="field">
+        <label for="gas-url">Google Apps Script 網頁應用程式網址</label>
+        <input type="url" id="gas-url" placeholder="https://script.google.com/macros/s/……/exec" inputmode="url">
+        <p class="hint">留空表示不使用雲端同步，資料只存在本機並下載 ZIP。設定後，每次按「儲存並下載資料包」會同時把資料傳到你自己的 Google 雲端硬碟。</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btn-save-settings">儲存設定</button>
+        <button type="button" class="btn btn-outline" id="btn-clear-settings">清除設定</button>
+        <span class="hint" id="settings-status"></span>
+      </div>
+
+      <details class="gas-sample" open>
+        <summary>Google Apps Script 範例程式碼（可複製）</summary>
+        <ol class="gas-steps">
+          <li>到 Google 雲端硬碟新增一個資料夾，從網址列複製資料夾 ID（<code>/folders/</code> 後面那串字）。</li>
+          <li>開啟 <a href="https://script.google.com/" target="_blank" rel="noopener">script.google.com</a> 建立新專案，貼上下方程式碼，把 <code>YOUR_FOLDER_ID</code> 換成你的資料夾 ID。</li>
+          <li>按「部署」→「新增部署作業」→ 類型選「網頁應用程式」，執行身分選「我」，存取權選「知道網址的任何人」，部署後複製網址貼到上方欄位。</li>
+          <li>請使用私人的雲端硬碟資料夾，不要設定為公開共用。</li>
+        </ol>
+        <div class="code-wrap">
+          <button type="button" class="btn btn-small btn-outline copy-btn" id="btn-copy-gas">複製程式碼</button>
+          <pre><code id="gas-code">// 青埔小小故事製造機 — Google Drive 自動同步範例
+// 將 YOUR_FOLDER_ID 換成你的私人雲端硬碟資料夾 ID
+var FOLDER_ID = 'YOUR_FOLDER_ID';
+
+function doPost(e) {
+  try {
+    var payload = JSON.parse(e.postData.contents);
+    var parent = DriveApp.getFolderById(FOLDER_ID);
+    var meta = payload.metadata || {};
+    var stamp = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyyMMdd_HHmm');
+    var nick = String(meta.nickname || '未命名').replace(/[\\\/:*?"&lt;&gt;|]/g, '_');
+    var folder = parent.createFolder(stamp + '_' + nick);
+
+    (payload.files || []).forEach(function (f) {
+      var bytes = Utilities.base64Decode(f.base64);
+      var blob = Utilities.newBlob(bytes, f.mimeType || 'application/octet-stream', f.name);
+      folder.createFile(blob);
+    });
+
+    folder.createFile('metadata.json', JSON.stringify(meta, null, 2), MimeType.PLAIN_TEXT);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true, folder: folder.getName(), url: folder.getUrl() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet() {
+  return ContentService.createTextOutput('青埔小小故事製造機：雲端同步服務運作中');
+}</code></pre>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="zip.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
