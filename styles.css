@@ -2,7 +2,7 @@
   /* 原版網站配色（b12ed01） */
   --cream:#FAF8F3; --cream-2:#F3EFE6;
   --paper:#F8F4EA;
-  --oat:#EDE6D6; /* 左側暖沙米／淺燕麥色塊 */ /* 登機箱插畫紙色，讓插畫無縫融入 */
+  --oat:#EDE6D6; /* 左側暖沙米／淺燕麥色塊 */
   --teal-text:#00897B; --coral:#E07A5F; --coral-text:#D96B4F;
   --mint:#E1F6F2; --mint-2:#F1FAF8;
   --teal:#00BFA5; --teal-deep:#00897B; --teal-dark:#0E7C70;
@@ -185,3 +185,13 @@ p{margin:0}
   .footer-inner{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Three core questions */
+.questions{margin-top:56px;padding-top:40px;border-top:1px solid var(--rule-strong)}
+.q-title{font-size:clamp(1.25rem,1.8vw,1.5rem);letter-spacing:.06em;margin-bottom:14px}
+.q-lead{font-size:.96rem;max-width:36em}
+.q-list{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--rule)}
+.q-list li{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--rule)}
+.q-list .mono{font-size:.8rem;color:var(--coral-text);letter-spacing:.08em}
+.q-list p{font-family:var(--serif);font-size:clamp(1.15rem,1.6vw,1.35rem);color:var(--ink);letter-spacing:.05em;line-height:1.6}
+@media (max-width:600px){.questions{margin-top:44px;padding-top:32px}.q-list li{grid-template-columns:38px 1fr;gap:8px;padding:16px 0}}
