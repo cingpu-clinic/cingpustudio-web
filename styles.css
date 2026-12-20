@@ -195,3 +195,7 @@ p{margin:0}
 .q-list .mono{font-size:.8rem;color:var(--coral-text);letter-spacing:.08em}
 .q-list p{font-family:var(--serif);font-size:clamp(1.15rem,1.6vw,1.35rem);color:var(--ink);letter-spacing:.05em;line-height:1.6}
 @media (max-width:600px){.questions{margin-top:44px;padding-top:32px}.q-list li{grid-template-columns:38px 1fr;gap:8px;padding:16px 0}}
+
+/* Slogan */
+.hero-slogan{margin-top:26px;font-family:var(--serif);font-size:clamp(1.15rem,1.6vw,1.4rem);color:var(--ink);letter-spacing:.08em;line-height:1.7;padding-left:16px;border-left:2px solid var(--coral)}
+.hero-slogan + .hero-lead{margin-top:14px}
