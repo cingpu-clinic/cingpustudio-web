@@ -118,7 +118,10 @@ p{margin:0}
 .story .sec-en{margin:0 0 12px}
 .story h3{font-size:clamp(1.6rem,2.4vw,2.1rem);margin-bottom:20px}
 .story-copy>p{max-width:34em}
+.story.story-no-art{grid-template-columns:1fr}
 .story-pilot{margin-top:28px;padding-top:20px;border-top:1px solid var(--rule);color:var(--ink);font-family:var(--serif);letter-spacing:.04em}
+.story-pilot a{text-decoration:none;border-bottom:1px solid var(--rule-strong)}
+.story-pilot a:hover{color:var(--teal-dark);border-bottom-color:var(--teal-dark)}
 .story-pilot .mono{font-family:var(--mono);font-size:.74rem;color:var(--coral-text);letter-spacing:.16em;margin-right:14px}
 .story-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;margin-top:32px}
 .story-subnote{font-size:.82rem;color:var(--caption);letter-spacing:.06em;margin-top:14px}
