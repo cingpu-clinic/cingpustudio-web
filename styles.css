@@ -213,3 +213,11 @@ p{margin:0}
   .origin-grid .col-head,.origin-grid .prose,.origin-grid .questions,.origin-grid .origin-figure{grid-column:auto;grid-row:auto}
   .origin-grid .origin-figure{width:min(400px,100%);max-width:400px;margin:4px auto 0}
 }
+
+/* 青埔小小故事製造機：小猴子插圖 */
+.story-art{gap:16px}
+.story-art-link{display:block;width:100%;max-width:400px;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 36px rgba(28,43,51,.08);background:#F7F7F9;transition:transform .25s,box-shadow .25s}
+.story-art-link:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(28,43,51,.12)}
+.story-art-link img{width:100%;height:auto;display:block}
+@media (max-width:960px){.story-art-link{max-width:360px}}
+@media (max-width:600px){.story-art-link{max-width:320px;border-radius:16px}}
