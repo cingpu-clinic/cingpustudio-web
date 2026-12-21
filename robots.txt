@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cingpustudio.com/sitemap.xml
