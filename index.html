@@ -253,6 +253,79 @@
       </div>
     </section>
 
+    <!-- 活動發想佈告欄 -->
+    <section class="section" id="board" aria-labelledby="board-title">
+      <div class="wrap">
+        <div class="sec-bar">
+          <p class="sec-no" aria-hidden="true">✦</p>
+          <h2 id="board-title">活動發想佈告欄</h2>
+          <p class="sec-en">Idea Board</p>
+        </div>
+        <div class="board-intro">
+          <p>以下是<strong>發想中、尚未定案的活動點子</strong>。如果有鄰居按「+1 附和」或留言表示有興趣，我們就一起把這個活動辦起來。</p>
+        </div>
+
+        <div class="board-proposals">
+          <article class="proposal" data-proposal="p01">
+            <p class="proposal-tag mono">提案 01</p>
+            <h3>孩子的未來職涯探索</h3>
+            <p class="proposal-body">邀請青埔家長先聚在一起討論、票選最想帶孩子認識哪些職業，再邀請住在青埔的職人舉辦公開社區分享講座，讓孩子看見真實的工作現場。</p>
+            <div class="proposal-foot">
+              <button class="vote-btn" type="button" data-proposal="p01" aria-pressed="false"><span class="vote-label">+1 附和</span></button>
+              <p class="vote-count" aria-live="polite"><span class="vote-num" data-count="p01">–</span> 位鄰居附和</p>
+            </div>
+          </article>
+          <article class="proposal" data-proposal="p02">
+            <p class="proposal-tag mono">提案 02</p>
+            <h3>大人的第二曲線</h3>
+            <p class="proposal-body">邀請正在思考職涯轉彎、斜槓或開啟第二人生的青埔鄰居聚在一起聊聊，依大家最想聽的方向，邀請在地職人公開分享真實的轉折經驗。</p>
+            <div class="proposal-foot">
+              <button class="vote-btn" type="button" data-proposal="p02" aria-pressed="false"><span class="vote-label">+1 附和</span></button>
+              <p class="vote-count" aria-live="polite"><span class="vote-num" data-count="p02">–</span> 位鄰居附和</p>
+            </div>
+          </article>
+        </div>
+        <p class="board-status" id="board-status" role="status" hidden></p>
+
+        <div class="board-talk">
+          <div class="board-form-col">
+            <h3 class="board-sub">匿名留言</h3>
+            <p class="board-subnote">不用登入、不用留下真實姓名，說說你想附和哪一個提案，或提出你自己的活動點子。</p>
+            <form class="board-form" id="board-form" novalidate>
+              <fieldset class="board-cats">
+                <legend>想說的是</legend>
+                <label class="cat-pill"><input type="radio" name="category" value="p01" checked><span>附和提案 01｜孩子的未來職涯探索</span></label>
+                <label class="cat-pill"><input type="radio" name="category" value="p02"><span>附和提案 02｜大人的第二曲線</span></label>
+                <label class="cat-pill"><input type="radio" name="category" value="new"><span>提出新點子</span></label>
+              </fieldset>
+              <div class="board-field">
+                <label for="board-nick">暱稱（選填，不填顯示為「匿名鄰居」）</label>
+                <input type="text" id="board-nick" name="nickname" maxlength="20" autocomplete="off" placeholder="匿名鄰居">
+              </div>
+              <div class="board-field">
+                <label for="board-text">想說的話或想看的活動方向</label>
+                <textarea id="board-text" name="text" maxlength="300" rows="4" required placeholder="例如：我想帶孩子認識建築師的工作。"></textarea>
+                <p class="board-count"><span id="board-chars">0</span> / 300</p>
+              </div>
+              <div class="hp" aria-hidden="true">
+                <label for="board-website">請勿填寫</label>
+                <input type="text" id="board-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="board-submit-row">
+                <button class="btn btn-solid board-submit" type="submit" id="board-submit">送出留言</button>
+                <p class="board-msg" id="board-msg" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+          <div class="board-list-col">
+            <h3 class="board-sub">鄰居的留言 <span class="board-list-count mono" id="board-list-count"></span></h3>
+            <ol class="board-comments" id="board-comments" aria-live="polite"></ol>
+            <p class="board-empty" id="board-empty">還沒有留言，歡迎成為第一位發言的鄰居。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 04 參與方式 -->
     <section class="section section-sage" id="join">
       <div class="wrap two-col">
@@ -296,5 +369,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="board.js"></script>
 </body>
 </html>
